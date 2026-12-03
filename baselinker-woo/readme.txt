@@ -1,7 +1,7 @@
 === Base (formerly BaseLinker) - 300+ marketplaces, 150+ carriers & PIM & OMS & WMS in one ===
 Plugin Name: Base (formerly BaseLinker) - 300+ marketplaces, 150+ carriers & PIM & OMS & WMS in one
 Contributors: baselinker
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Tested up to: 7.1.2
 Requires at least: 4.5.0
 Requires Plugins: woocommerce
@@ -59,6 +59,12 @@ Use a **free 14-day** trial with access to all functionalities or **Freemium sub
 
 
 == Changelog ==
+
+= 1.1.3 =
+
+* REST endpoint for uploading order invoice PDFs (multipart or URL)
+* Order admin metabox for invoice upload, download, and removal
+* Attach invoice PDFs to customer completed order and customer invoice emails
 
 = 1.1.2 =
 

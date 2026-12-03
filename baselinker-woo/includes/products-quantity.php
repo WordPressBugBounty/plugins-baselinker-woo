@@ -52,7 +52,8 @@ function baselinker_products_quantity($request)
     $language = '';
 
     // Optional WPML language to read the catalogue in (different IDs)
-    if (isset($data['lang']) && preg_match('/^\w+/', $data['lang'])) {
+    // Whole value must be a language code (e.g. pl, pt-br, zh-hans).
+    if (isset($data['lang']) && is_string($data['lang']) && preg_match('/^[\w-]+$/', $data['lang'])) {
         $language = $data['lang'];
         $args['lang'] = $language;
     }

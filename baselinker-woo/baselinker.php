@@ -1,7 +1,7 @@
 <?php
 /**
  * @package BaseLinker
- * @version 1.1.2
+ * @version 1.1.3
  */
 /*
 Plugin Name: BaseLinker-Woo
@@ -10,7 +10,7 @@ Description: This modules offers faster WooCommerce product synchronizations to 
 Text Domain:  baselinker-woo
 Domain Path: /languages
 Author: BaseLinker
-Version: 1.1.2
+Version: 1.1.3
 Author URI: http://baselinker.com/
 License: GPLv3 or later
 */
@@ -24,10 +24,12 @@ require_once __DIR__ . '/includes/tools.php';
 require_once __DIR__ . '/includes/multi-currency.php';
 require_once __DIR__ . '/includes/products-quantity.php';
 require_once __DIR__ . '/includes/products-prices.php';
+require_once __DIR__ . '/includes/order-invoice-upload.php';
+require_once __DIR__ . '/includes/order-invoice-admin.php';
 
 function baselinker_version($data)
 {
-	return '1.1.2';
+	return '1.1.3';
 }
 
 // adds delivery point data from Packetery and some other plugins

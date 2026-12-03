@@ -180,13 +180,15 @@ function baselinker_products_prices($request)
         $args['exclude'] = explode(',', $data['exclude']);
     }
 
-    if (isset($data['lang']) && preg_match('/^\w+/', $data['lang'])) {
+    // Whole value must be a language code (e.g. pl, pt-br, zh-hans).
+    if (isset($data['lang']) && is_string($data['lang']) && preg_match('/^[\w-]+$/', $data['lang'])) {
         $args['lang'] = $data['lang'];
     }
 
     $price_currency = isset($data['multi_currency_prices']) ? $data['multi_currency_prices'] : '';
     $master_language = isset($data['wpml_master']) ? $data['wpml_master'] : '';
-    $request_language = isset($data['lang']) ? $data['lang'] : '';
+    // Only the validated language reaches the internal REST requests.
+    $request_language = isset($args['lang']) ? $args['lang'] : '';
 
     $products_query_result = wc_get_products($args);
     $products = [];
